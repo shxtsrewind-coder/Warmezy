@@ -2,27 +2,27 @@
   "name": "Warmezy — Daily Hot and Cold Word Game",
   "short_name": "Warmezy",
   "description": "Guess the secret word. Every guess is ranked by how close its meaning is — the lower the number, the hotter you are.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "/play/warmezy/",
+  "scope": "/play/warmezy/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
   "icons": [
     {
-      "src": "/android-chrome-192x192.png",
+      "src": "/play/warmezy/android-chrome-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/android-chrome-512x512.png",
+      "src": "/play/warmezy/android-chrome-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/maskable-icon-512x512.png",
+      "src": "/play/warmezy/maskable-icon-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

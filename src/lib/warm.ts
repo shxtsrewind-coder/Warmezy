@@ -35,11 +35,11 @@ let wordsPromise: Promise<Words> | null = null;
 export function loadWords(): Promise<Words> {
   if (!wordsPromise) {
     wordsPromise = Promise.all([
-      fetch("/data/words.txt").then((r) => {
+      fetch(import.meta.env.BASE_URL + "data/words.txt").then((r) => {
         if (!r.ok) throw new Error(`words ${r.status}`);
         return r.text();
       }),
-      fetch("/data/count.json").then((r) => {
+      fetch(import.meta.env.BASE_URL + "data/count.json").then((r) => {
         if (!r.ok) throw new Error(`count ${r.status}`);
         return r.json() as Promise<{ daily: number; practice: number }>;
       }),
@@ -61,7 +61,7 @@ export function dailyFile(number: number, dailyCount: number): number {
 
 export async function loadPuzzle(words: Words, kind: "daily" | "practice", number: number): Promise<Puzzle> {
   const file = kind === "daily" ? dailyFile(number, words.daily) : number;
-  const r = await fetch(`/data/${kind === "daily" ? "d" : "p"}/${file}.bin`);
+  const r = await fetch(`${import.meta.env.BASE_URL}data/${kind === "daily" ? "d" : "p"}/${file}.bin`);
   if (!r.ok) throw new Error(`puzzle ${r.status}`);
   const ranking = new Uint16Array(await r.arrayBuffer());
   const rankOf = new Int32Array(words.list.length);
@@ -205,5 +205,5 @@ export function buildShareText(opts: { number: number; solved: boolean; guesses:
   const head = opts.solved
     ? `Got it in ${opts.guesses.length} guess${opts.guesses.length === 1 ? "" : "es"}${opts.hints ? ` (${opts.hints} hint${opts.hints === 1 ? "" : "s"})` : ""}`
     : `Gave up after ${opts.guesses.length} guesses`;
-  return `Warmezy #${opts.number} ${opts.solved ? "🎯" : "🧊"}\n${head}\n${bars}\nhttps://warmezy.bgameworld.com/`;
+  return `Warmezy #${opts.number} ${opts.solved ? "🎯" : "🧊"}\n${head}\n${bars}\nhttps://bgameworld.com/play/warmezy/`;
 }

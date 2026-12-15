@@ -8,7 +8,7 @@
   "name": "warmezy",
   "main": "worker.js",
   // "yes" sends warmezy.bgameworld.com to bgameworld.com/play/warmezy/ (see worker.js)
-  "vars": { "MOVED": "no" },
+  "vars": { "MOVED": "yes" },
   "compatibility_date": "2026-01-01",
   // The game's own address. Deploying creates the custom domain (and its DNS
   // record) automatically, so there's nothing to set up by hand.

@@ -234,6 +234,9 @@ export const GamePage: React.FC = () => {
       const updated = unlockAchievements(localSave.finishDaily(today, number, o));
       setSave(updated);
       if (hasProfile) submitDaily(all, o === "solved");
+      // Guests (no name yet) finish too: tell BGameWorld, so the finish is counted and they get the
+      // "play next" card and the join offer. Named players get this from the score submit above.
+      else window.dispatchEvent(new CustomEvent("bgw:finished", { detail: { game: "warmezy" } }));
     } else {
       setSave(unlockAchievements(localSave.finishPractice(o)));
     }
